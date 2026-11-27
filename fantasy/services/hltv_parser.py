@@ -128,7 +128,7 @@ def parse_swiss(html_content: str) -> list[ResultRow]:
                 team_hltv_id = int(match.group(1))
                 record_element = row.select_one(".points.cell-width-record")
                 if record_element:
-                    record = record_element.text.strip()
+                    record = "".join(record_element.text.split())
                     results.append(ResultRow(team_hltv_id=team_hltv_id, record=record))
 
     return results

@@ -875,12 +875,15 @@ def finalize_swiss_module_internal(module):
 
     from fantasy.services.hltv_parser import parse_swiss
 
-    if not module.tournament.hltv_url:
+    source_url = (
+        module.stage.hltv_url if module.stage else None
+    ) or module.tournament.hltv_url
+    if not source_url:
         logger.error(f"Tournament {module.tournament} has no HLTV URL")
         return {"status": "error", "reason": "missing_url"}
 
     html = fetcher.fetch(
-        url=module.tournament.hltv_url,
+        url=source_url,
         module=module,
     )
     logger.debug(f"Fetched {len(html)} chars of HTML")
@@ -972,12 +975,15 @@ def finalize_bracket_module_internal(module):
 
     from fantasy.services.hltv_parser import parse_brackets
 
-    if not module.tournament.hltv_url:
+    source_url = (
+        module.stage.hltv_url if module.stage else None
+    ) or module.tournament.hltv_url
+    if not source_url:
         logger.error(f"Tournament {module.tournament} has no HLTV URL")
         return {"status": "error", "reason": "missing_url"}
 
     html = fetcher.fetch(
-        url=module.tournament.hltv_url,
+        url=source_url,
         module=module,
     )
     logger.debug(f"Fetched {len(html)} chars of HTML")
