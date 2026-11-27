@@ -939,7 +939,7 @@ def finalize_swiss_module_internal(module):
         logger.info("No Swiss results to save or update.")
 
     logger.info(f"Calculating scores for Swiss module {module.id}")
-    module.calculate_scores()
+    module.update_scores()
 
     module.is_completed = True
     module.finalized_at = timezone.now()
@@ -1023,7 +1023,7 @@ def finalize_bracket_module_internal(module):
     logger.info(f"Updated {updated_count} bracket matches")
 
     logger.info(f"Calculating scores for Bracket module {module.id}")
-    module.calculate_scores()
+    module.update_scores()
 
     module.is_completed = True
     module.finalized_at = timezone.now()
@@ -1110,7 +1110,7 @@ def finalize_stats_module_internal(module):
     )
 
     logger.info(f"Calculating scores for Stats module {module.id}")
-    module.calculate_scores()
+    module.update_scores()
 
     module.is_completed = True
     module.finalized_at = timezone.now()
