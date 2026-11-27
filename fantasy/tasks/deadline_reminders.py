@@ -28,7 +28,7 @@ def schedule_deadline_reminders(module):
             name=task_name,
             defaults={
                 "func": "fantasy.tasks.deadline_reminders.send_deadline_reminder",
-                "args": f"{module.id},{label}",
+                "args": f"{module.id},{label!r}",
                 "schedule_type": Schedule.ONCE,
                 "next_run": reminder_time,
                 "repeats": 1,
